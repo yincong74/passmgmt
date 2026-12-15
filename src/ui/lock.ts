@@ -12,9 +12,9 @@ export function setOnUnlocked(cb: () => Promise<void>): void {
 }
 
 /** 锁定时收起并清空仍打开的对话框。
- * 两个 dialog 是悬浮在 screen 之上的独立层（z-index:10），不清会盖住解锁屏、
- * 让用户困在“看起来能用、实际全部报未解锁”的弹窗里；且输入框里的
- * 明文密码/条目字段违反 AGENTS.md 锁定清零约定（JS 侧不得残留明文）。 */
+ * 层级上 #screen-lock 已 z-index:50 置顶兜底（对话框 z-index:10 盖不住解锁屏），
+ * 但输入框里的明文密码/条目字段仍违反 AGENTS.md 锁定清零约定（JS 侧不得残留明文），
+ * 故锁定时必须收起并清空。 */
 function wipeDialogs(): void {
   for (const id of ["dialog-editor", "dialog-settings"]) {
     const dlg = document.getElementById(id);
@@ -67,7 +67,7 @@ export async function initLock(onUnlocked: () => Promise<void>): Promise<void> {
   const detail = document.getElementById("entry-detail");
   if (list) list.innerHTML = "";
   if (detail) detail.innerHTML = "";
-  // 仍打开的编辑/设置对话框：收起并清空（盖在解锁屏之上 + 残留明文，见 wipeDialogs）
+  // 仍打开的编辑/设置对话框：收起并清空残留明文（层级置顶由 #screen-lock 兜底，见 wipeDialogs）
   wipeDialogs();
 
   const status = await api.vaultStatus();
