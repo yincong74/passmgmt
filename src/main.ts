@@ -4,6 +4,7 @@ import * as api from "./api";
 import { state } from "./state";
 import { initLock, setOnUnlocked } from "./ui/lock";
 import { enterMain, initMain } from "./ui/list";
+import { fillVersion } from "./ui/version";
 
 async function onUnlocked(): Promise<void> {
   await enterMain();
@@ -38,6 +39,7 @@ async function boot(): Promise<void> {
   initMain(onUnlocked);
   // 受保护命令报「未解锁」时 handleLockedError 跳回解锁屏要用（设计 §196）
   setOnUnlocked(onUnlocked);
+  void fillVersion();
   const st = await api.vaultStatus();
   if (st.unlocked) await enterMain();
   else await initLock(onUnlocked);

@@ -1,5 +1,6 @@
 import { state } from "../../state";
 import { esc, filteredEntries } from "../list";
+import { fillVersion } from "../version";
 import { renderDetail } from "./detail";
 import { renderEditor } from "./editor";
 import { pushPage } from "./shell";
@@ -9,9 +10,11 @@ export async function renderEntries(el: HTMLElement): Promise<void> {
     <div class="m-toolbar">
       <input type="search" id="m-search" placeholder="搜索应用名 / 用户名 / URL / 备注…"
         value="${esc(state.query)}" />
+      <span class="app-version toolbar-version"></span>
     </div>
     <div id="m-list"></div>
     <button id="m-fab" type="button">＋</button>`;
+  void fillVersion();
   document.getElementById("m-search")!.addEventListener("input", (ev) => {
     state.query = (ev.target as HTMLInputElement).value;
     renderMList();

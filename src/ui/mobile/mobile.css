@@ -20,7 +20,9 @@
   position: sticky; top: 0; z-index: 5; padding: 10px 12px;
   padding-top: calc(10px + env(safe-area-inset-top));
   background: var(--panel); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
 }
+.m-toolbar input[type="search"] { flex: 1; }
 .m-card { padding: 14px 16px; border-bottom: 1px solid var(--border); min-height: 52px; cursor: pointer; }
 .m-card:active { background: var(--panel2); }
 .m-card .t { font-weight: 600; word-break: break-all; }

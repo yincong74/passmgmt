@@ -2,6 +2,7 @@ import { remove, retrieve } from "@impierce/tauri-plugin-keystore";
 import * as api from "../../api";
 import { state } from "../../state";
 import { toast } from "../toast";
+import { fillVersion } from "../version";
 import { KEY_ALIAS } from "./bio";
 import { resetStack, switchTab } from "./shell";
 
@@ -81,7 +82,9 @@ export async function showMobileLock(): Promise<void> {
       <h1>🔐 密码管理器</h1>
       ${status.exists ? UNLOCK_FORM : CREATE_FORM}
       <div id="m-lock-error" class="error hidden"></div>
+      <div class="app-version"></div>
     </div></div>`;
+  void fillVersion();
 
   if (status.exists) {
     document.getElementById("m-btn-unlock")!.onclick = async () => {

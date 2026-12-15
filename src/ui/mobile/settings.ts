@@ -9,6 +9,7 @@ import { remove, store } from "@impierce/tauri-plugin-keystore";
 import * as api from "../../api";
 import { state } from "../../state";
 import { toast } from "../toast";
+import { fillVersion } from "../version";
 import { KEY_ALIAS } from "./bio";
 import { showMobileLock } from "./lock";
 
@@ -139,7 +140,9 @@ export async function renderSettings(el: HTMLElement): Promise<void> {
 
       <h3 class="m-section"></h3>
       <button class="danger m-big" id="m-set-lock" type="button">🔒 立即锁定</button>
+      <p class="app-version"></p>
     </div>`;
+  void fillVersion();
 
   document.getElementById("m-set-save")!.onclick = async () => {
     const s: api.Settings = {
